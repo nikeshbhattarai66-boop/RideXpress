@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Signup - RideXpress</title>
+    <link rel="icon" type="image/svg+xml" href="../../assets/logo/favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body data-root="../../" data-page="other">
+    <header>
+        <div class="window-controls">
+            <div class="window-control minimize-btn" title="Minimize">-</div>
+            <div class="window-control maximize-btn" title="Maximize">+</div>
+            <div class="window-control close-btn" title="Close">×</div>
+        </div>
+
+        <a href="../../index.html" class="logo" id="logo">
+            <i class="fas fa-motorcycle"></i>
+            <span>RideXpress</span>
+        </a>
+
+        <nav class="nav-links" id="nav-links">
+            <a href="../../index.html" class="nav-link" data-nav="home"><i class="fas fa-home"></i> Home</a>
+            <a href="../../pages/user/book-ride.html" class="nav-link book-ride-link" data-nav="booking"><i class="fas fa-road"></i> Book Ride</a>
+            <a href="../../pages/user/ride-history.html" class="nav-link" data-nav="history"><i class="fas fa-history"></i> Ride History</a>
+            <a href="../../pages/user/contact.html" class="nav-link" data-nav="contact"><i class="fas fa-headset"></i> Contact Us</a>
+            <a href="../../pages/admin/dashboard.html" class="nav-link admin-link" data-nav="admin" style="display: none;"><i
+                    class="fas fa-chart-line"></i> Admin Panel</a>
+            <a href="../../pages/rider/dashboard.html" class="nav-link rider-link" data-nav="rider" style="display: none;"><i
+                    class="fas fa-biking"></i> Rider Dashboard</a>
+        </nav>
+
+        <div class="user-controls">
+            <span class="user-greeting" id="user-greeting"></span>
+            <button class="btn btn-outline signup-btn"><i class="fas fa-user-plus"></i> Sign Up</button>
+            <button class="btn btn-primary login-btn"><i class="fas fa-sign-in-alt"></i> Login</button>
+            <button class="logout-btn" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+
+        <button type="button" class="menu-toggle" id="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+            <i class="fas fa-bars"></i>
+        </button>
+    </header>
+
+    <div class="main-content">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <span class="role-badge">User</span>
+                    <h2>Create an Account</h2>
+                    <p>Join RideXpress today</p>
+                </div>
+
+                <div id="auth-success" class="success-message"></div>
+                <div id="auth-error" class="auth-error"></div>
+
+                <form id="auth-form" data-role="user" data-type="signup" novalidate>
+                <div class="form-group">
+                    <label for="auth-name">Full Name</label>
+                    <input type="text" id="auth-name" class="form-control" placeholder="Enter your full name" autocomplete="name">
+                    <div class="error-message" id="auth-name-error"></div>
+                </div>
+                <div class="form-group">
+                    <label for="auth-email">Email Address</label>
+                    <input type="email" id="auth-email" class="form-control" placeholder="Enter your email" autocomplete="email">
+                    <div class="error-message" id="auth-email-error"></div>
+                </div>
+                <div class="form-group">
+                    <label for="auth-phone">Phone Number</label>
+                    <input type="tel" id="auth-phone" class="form-control" placeholder="Enter your phone number" autocomplete="tel">
+                    <div class="error-message" id="auth-phone-error"></div>
+                </div>
+                <div class="form-group">
+                    <label for="auth-password">Password</label>
+                    <input type="password" id="auth-password" class="form-control" placeholder="Create a password" autocomplete="new-password">
+                    <div class="error-message" id="auth-password-error"></div>
+                </div>
+                <div class="form-group">
+                    <label for="auth-confirm">Confirm Password</label>
+                    <input type="password" id="auth-confirm" class="form-control" placeholder="Confirm your password" autocomplete="new-password">
+                    <div class="error-message" id="auth-confirm-error"></div>
+                </div>
+
+                    <button type="submit" class="btn btn-primary btn-full" style="margin-top: 10px;">
+                        Sign Up
+                    </button>
+                </form>
+
+                <div class="auth-link">
+                    Already have an account? <a href="login.html">Login here</a>
+                </div>
+                <div class="auth-link auth-switch">
+                    <a href="../rider/signup.html">Rider signup</a> · <a href="../admin/signup.html">Admin signup</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-section">
+                    <h3>About RideXpress</h3>
+                    <p>RideXpress is a premium transportation service providing reliable, safe, and affordable rides
+                        across multiple cities. Our mission is to revolutionize urban mobility.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://twitter.com/" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="../../index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="../../pages/user/book-ride.html"><i class="fas fa-chevron-right"></i> Book a Ride</a></li>
+                        <li><a href="../../pages/user/ride-history.html"><i class="fas fa-chevron-right"></i> Ride History</a></li>
+                        <li><a href="../../pages/user/contact.html"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                        <li><a href="../../pages/privacy.html"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Headquarters</h4>
+                                <p>123 Transportation Plaza, Lazimpath, 10001</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <h4>Phone</h4>
+                                <p><a href="tel:+9779825900900">+977 9825900900</a> RIDE-NOW</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email</h4>
+                                <p><a href="mailto:rideXpress69@gmail.com">rideXpress69@gmail.com</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>© <span class="current-year">2026</span> RideXpress. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="popup-overlay" id="login-popup-overlay"></div>
+
+    <div class="popup" id="login-popup" role="dialog" aria-modal="true" aria-labelledby="login-popup-title">
+        <div class="popup-header">
+            <h3 id="login-popup-title">Login to RideXpress</h3>
+            <div class="popup-controls">
+                <div class="popup-control popup-minimize">-</div>
+                <div class="popup-control popup-maximize">+</div>
+                <div class="popup-control popup-close">×</div>
+            </div>
+        </div>
+        <form class="popup-form" id="login-popup-form" novalidate>
+            <div class="popup-content">
+                <div class="user-type-selector">
+                    <button type="button" class="user-type-btn" data-user-type="rider">Rider</button>
+                    <button type="button" class="user-type-btn active" data-user-type="user">User</button>
+                    <button type="button" class="user-type-btn" data-user-type="admin">Admin</button>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" class="form-control" placeholder="Enter your email" autocomplete="email">
+                    <div class="error-message" id="login-email-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" class="form-control" placeholder="Enter your password" autocomplete="current-password">
+                    <div class="error-message" id="login-password-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-check">
+                        <input type="checkbox" id="remember-me" class="form-check-input">
+                        <label for="remember-me" class="form-check-label">Remember me</label>
+                    </div>
+                </div>
+
+                <div class="divider">or</div>
+                <button type="button" class="google-signin-btn">
+                    <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google logo">
+                    Sign in with Google
+                </button>
+            </div>
+            <div class="popup-footer">
+                <button type="button" class="btn btn-outline popup-cancel" id="login-cancel"
+                    style="color: var(--primary); border-color: var(--primary);">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="login-submit">Login</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="popup" id="signup-popup" role="dialog" aria-modal="true" aria-labelledby="signup-popup-title">
+        <div class="popup-header">
+            <h3 id="signup-popup-title">Create an Account</h3>
+            <div class="popup-controls">
+                <div class="popup-control popup-minimize">-</div>
+                <div class="popup-control popup-maximize">+</div>
+                <div class="popup-control popup-close">×</div>
+            </div>
+        </div>
+        <form class="popup-form" id="signup-popup-form" novalidate>
+            <div class="popup-content">
+                <div class="user-type-selector">
+                    <button type="button" class="user-type-btn" data-user-type="rider">Rider</button>
+                    <button type="button" class="user-type-btn active" data-user-type="user">User</button>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" class="form-control" placeholder="Enter your full name" autocomplete="name">
+                    <div class="error-message" id="signup-name-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-email">Email Address</label>
+                    <input type="email" id="signup-email" class="form-control" placeholder="Enter your email" autocomplete="email">
+                    <div class="error-message" id="signup-email-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-phone">Phone Number</label>
+                    <input type="tel" id="signup-phone" class="form-control" placeholder="Enter your phone number" autocomplete="tel">
+                    <div class="error-message" id="signup-phone-error"></div>
+                </div>
+
+                <div class="form-group rider-only-field" style="display: none;">
+                    <label for="signup-vehicle">Vehicle Details</label>
+                    <input type="text" id="signup-vehicle" class="form-control" placeholder="E.g., Toyota Prius, License Plate">
+                    <div class="error-message" id="signup-vehicle-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" class="form-control" placeholder="Create a password" autocomplete="new-password">
+                    <div class="error-message" id="signup-password-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-confirm">Confirm Password</label>
+                    <input type="password" id="signup-confirm" class="form-control" placeholder="Confirm your password" autocomplete="new-password">
+                    <div class="error-message" id="signup-confirm-error"></div>
+                </div>
+
+                <div class="divider">or</div>
+                <button type="button" class="google-signin-btn">
+                    <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google logo">
+                    Sign up with Google
+                </button>
+            </div>
+            <div class="popup-footer">
+                <button type="button" class="btn btn-outline popup-cancel" id="signup-cancel"
+                    style="color: var(--primary); border-color: var(--primary);">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="signup-submit">Create Account</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="popup login-prompt-popup" id="login-prompt-popup" role="dialog" aria-modal="true">
+        <div class="popup-header">
+            <h3>Login Required</h3>
+            <div class="popup-controls">
+                <div class="popup-control popup-minimize">-</div>
+                <div class="popup-control popup-maximize">+</div>
+                <div class="popup-control popup-close">×</div>
+            </div>
+        </div>
+        <div class="popup-content">
+            <div class="login-prompt-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+            <h3>You need to login first</h3>
+            <p>To access this feature, you need to be logged in to your RideXpress account.</p>
+            <p>Would you like to login right now?</p>
+
+            <div class="login-prompt-buttons">
+                <button class="btn btn-outline popup-cancel" id="login-prompt-cancel"
+                    style="color: var(--primary); border-color: var(--primary);">Maybe Later</button>
+                <button class="btn btn-primary" id="login-prompt-confirm">Login Now</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="popup custom-alert-popup" id="custom-alert-popup" role="alertdialog" aria-modal="true">
+        <div class="popup-header">
+            <h3 id="alert-title">Alert</h3>
+            <div class="popup-controls">
+                <div class="popup-control popup-minimize">-</div>
+                <div class="popup-control popup-maximize">+</div>
+                <div class="popup-control popup-close">×</div>
+            </div>
+        </div>
+        <div class="popup-content">
+            <div class="alert-icon" id="alert-icon">
+                <i class="fas fa-info-circle alert-info"></i>
+            </div>
+            <p id="alert-message">This is an alert message.</p>
+
+            <div class="confirmation-buttons">
+                <button class="btn btn-outline" id="alert-cancel"
+                    style="color: var(--primary); border-color: var(--primary); display: none;">Cancel</button>
+                <button class="btn btn-primary" id="alert-ok">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/auth.js"></script>
+    <script src="../../js/main.js"></script>
+</body>
+
+</html>

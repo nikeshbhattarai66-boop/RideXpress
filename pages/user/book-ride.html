@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Ride - RideXpress</title>
+    <link rel="icon" type="image/svg+xml" href="../../assets/logo/favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body data-root="../../" data-page="booking" data-protected="any">
+    <header>
+        <div class="window-controls">
+            <div class="window-control minimize-btn" title="Minimize">-</div>
+            <div class="window-control maximize-btn" title="Maximize">+</div>
+            <div class="window-control close-btn" title="Close">×</div>
+        </div>
+
+        <a href="../../index.html" class="logo" id="logo">
+            <i class="fas fa-motorcycle"></i>
+            <span>RideXpress</span>
+        </a>
+
+        <nav class="nav-links" id="nav-links">
+            <a href="../../index.html" class="nav-link" data-nav="home"><i class="fas fa-home"></i> Home</a>
+            <a href="../../pages/user/book-ride.html" class="nav-link book-ride-link" data-nav="booking"><i class="fas fa-road"></i> Book Ride</a>
+            <a href="../../pages/user/ride-history.html" class="nav-link" data-nav="history"><i class="fas fa-history"></i> Ride History</a>
+            <a href="../../pages/user/contact.html" class="nav-link" data-nav="contact"><i class="fas fa-headset"></i> Contact Us</a>
+            <a href="../../pages/admin/dashboard.html" class="nav-link admin-link" data-nav="admin" style="display: none;"><i
+                    class="fas fa-chart-line"></i> Admin Panel</a>
+            <a href="../../pages/rider/dashboard.html" class="nav-link rider-link" data-nav="rider" style="display: none;"><i
+                    class="fas fa-biking"></i> Rider Dashboard</a>
+        </nav>
+
+        <div class="user-controls">
+            <span class="user-greeting" id="user-greeting"></span>
+            <button class="btn btn-outline signup-btn"><i class="fas fa-user-plus"></i> Sign Up</button>
+            <button class="btn btn-primary login-btn"><i class="fas fa-sign-in-alt"></i> Login</button>
+            <button class="logout-btn" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+
+        <button type="button" class="menu-toggle" id="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+            <i class="fas fa-bars"></i>
+        </button>
+    </header>
+
+    <div class="main-content">
+        <div id="booking-section" class="page-section active">
+            <div class="container">
+                <div id="booking-login-required" class="login-required">
+                    <i class="fas fa-lock"></i>
+                    <h2>Login Required</h2>
+                    <p>Please login to access the booking section and book your rides.</p>
+                    <button class="btn btn-primary login-btn" data-login-role="user"><i class="fas fa-sign-in-alt"></i> Login Now</button>
+                </div>
+
+                <div id="booking-content" style="display: none;">
+                    <div class="dashboard">
+                        <div class="sidebar">
+                            <h3>Menu</h3>
+                            <ul class="sidebar-menu">
+                                <li><a href="book-ride.html" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+                                <li><a href="ride-history.html"><i class="fas fa-history"></i> Ride History</a></li>
+                                <li><a href="#payment-options"><i class="fas fa-wallet"></i> Payments</a></li>
+                                <li><a href="../../index.html#special-offers"><i class="fas fa-star"></i> Promotions</a></li>
+                                <li><a href="#" class="account-settings-link"><i class="fas fa-cog"></i> Settings</a></li>
+                                <li><a href="contact.html"><i class="fas fa-question-circle"></i> Help &amp; Support</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="content-area">
+                            <h2>Book Your Ride</h2>
+                            <p>Get premium transportation at affordable prices</p>
+
+                            <!-- Booking Form -->
+                            <div class="booking-form">
+                                <div class="form-group">
+                                    <label for="pickup">Pickup Location</label>
+                                    <input type="text" id="pickup" class="form-control"
+                                        placeholder="Enter pickup location" value="jorpati-Kathmandu">
+                                    <div class="error-message" id="pickup-error"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="destination">Destination</label>
+                                    <input type="text" id="destination" class="form-control"
+                                        placeholder="Enter destination" value="Jadibuti-Bhaktapur">
+                                    <div class="error-message" id="destination-error"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="ride-type">Ride Type</label>
+                                    <select id="ride-type" class="form-control">
+                                        <option>Immediate Ride</option>
+                                        <option>Scheduled Ride</option>
+                                        <option>Shared Ride</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="passengers">Passengers</label>
+                                    <select id="passengers" class="form-control">
+                                        <option>1 Passenger</option>
+                                        <option>2 Passengers</option>
+                                        <option>3 Passengers</option>
+                                        <option>4 Passengers</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="scheduled-time">Scheduled Time (if applicable)</label>
+                                    <input type="datetime-local" id="scheduled-time" class="form-control" disabled>
+                                    <div class="error-message" id="scheduled-time-error"></div>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-outline cancel-booking-btn"
+                                        style="color: var(--primary); border-color: var(--primary);">Cancel</button>
+                                    <button type="button" class="btn btn-primary find-rides-btn"><i class="fas fa-search"></i> Find
+                                        Rides</button>
+                                </div>
+                            </div>
+
+                            <!-- Map Container -->
+                            <div class="map-container">
+                                <iframe class="map-frame" id="route-map" title="Route map" loading="lazy"
+                                    referrerpolicy="no-referrer-when-downgrade"
+                                    src="https://maps.google.com/maps?q=Kathmandu%2C%20Nepal&amp;z=13&amp;output=embed"></iframe>
+                                <div class="map-overlay">
+                                    <h3>Your Route</h3>
+                                    <p><i class="fas fa-map-marker-alt" style="color: var(--primary);"></i>
+                                        <span id="overlay-pickup">jorpati-Kathmandu, Nepal</span></p>
+                                    <p><i class="fas fa-flag" style="color: var(--success);"></i> <span id="overlay-destination">Jadibuti-Bhaktapur, Nepal</span></p>
+                                    <p><strong>Vehicle:</strong> <span id="overlay-vehicle">Standard</span></p>
+                                    <p><strong>Est. Arrival:</strong> <span id="overlay-eta">5 min away</span></p>
+                                </div>
+                            </div>
+
+                            <!-- Vehicle Options -->
+                            <h3>Choose Your Vehicle</h3>
+                            <div class="vehicle-options">
+                                <div class="vehicle-card selected" data-vehicle="Standard" tabindex="0">
+                                    <div class="vehicle-icon"><i class="fas fa-car"></i></div>
+                                    <div class="vehicle-name">Standard</div>
+                                    <div class="vehicle-price">Rs 380.50</div>
+                                    <div class="vehicle-time">5 min away</div>
+                                </div>
+                                <div class="vehicle-card" data-vehicle="Premium" tabindex="0">
+                                    <div class="vehicle-icon"><i class="fas fa-car-side"></i></div>
+                                    <div class="vehicle-name">Premium</div>
+                                    <div class="vehicle-price">Rs 472.75</div>
+                                    <div class="vehicle-time">7 min away</div>
+                                </div>
+                                <div class="vehicle-card" data-vehicle="Comfort" tabindex="0">
+                                    <div class="vehicle-icon"><i class="fas fa-shuttle-van"></i></div>
+                                    <div class="vehicle-name">Comfort</div>
+                                    <div class="vehicle-price">Rs 778.70</div>
+                                    <div class="vehicle-time">4 min away</div>
+                                </div>
+                                <div class="vehicle-card" data-vehicle="Bike" tabindex="0">
+                                    <div class="vehicle-icon"><i class="fas fa-bicycle"></i></div>
+                                    <div class="vehicle-name">Bike</div>
+                                    <div class="vehicle-price">Rs 180.00</div>
+                                    <div class="vehicle-time">2 min away</div>
+                                </div>
+                            </div>
+
+                            <!-- Payment Options -->
+                            <h3 id="payment-options">Payment Method</h3>
+                            <div class="card-grid">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h3>Cash</h3>
+                                        <div class="card-icon">
+                                            <i class="fas fa-money-bill-wave"></i>
+                                        </div>
+                                    </div>
+                                    <p>Pay with cash at the end of your ride</p>
+                                </div>
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h3>Wallet</h3>
+                                        <div class="card-icon">
+                                            <i class="fas fa-wallet"></i>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <select class="form-control">
+                                            <option>eSewa</option>
+                                            <option>Khalti by IME</option>
+                                            <option>Thailo</option>
+                                            <option>Connect IPS</option>
+                                        </select>
+                                    </div>
+                                    <p>Balance: Rs 1,000.75</p>
+                                </div>
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h3>Mobile Banking</h3>
+                                        <div class="card-icon">
+                                            <i class="fas fa-mobile-alt"></i>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <select class="form-control">
+                                            <option>Global IME Bank</option>
+                                            <option>Rastriya Banijya Bank</option>
+                                            <option>NIMB</option>
+                                            <option>Nabil Bank</option>
+                                            <option>Kumari Bank</option>
+                                            <option>Nepal SBI Bank</option>
+                                            <option>Prime Bank</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Driver Tracking -->
+                            <div class="driver-tracking">
+                                <div class="driver-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="driver-info">
+                                    <div class="driver-name">Biju Shrestha</div>
+                                    <div class="driver-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                        4.9 (126 ratings)
+                                    </div>
+                                    <div>Vehicle: Toyota Camry • License: XYZ-1234</div>
+                                    <div>ETA: 5 minutes</div>
+                                    <div class="progress-bar">
+                                        <div class="progress"></div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary call-driver-btn"><i class="fas fa-phone-alt"></i> Call
+                                    Driver</button>
+                            </div>
+
+                            <!-- Action Button -->
+                            <div style="text-align: center; margin: 30px 0;">
+                                <button class="btn btn-primary confirm-ride-btn"
+                                    style="padding: 15px 40px; font-size: 18px;">
+                                    <i class="fas fa-car"></i> Confirm Ride
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-section">
+                    <h3>About RideXpress</h3>
+                    <p>RideXpress is a premium transportation service providing reliable, safe, and affordable rides
+                        across multiple cities. Our mission is to revolutionize urban mobility.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://twitter.com/" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="../../index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="../../pages/user/book-ride.html"><i class="fas fa-chevron-right"></i> Book a Ride</a></li>
+                        <li><a href="../../pages/user/ride-history.html"><i class="fas fa-chevron-right"></i> Ride History</a></li>
+                        <li><a href="../../pages/user/contact.html"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                        <li><a href="../../pages/privacy.html"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Headquarters</h4>
+                                <p>123 Transportation Plaza, Lazimpath, 10001</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <h4>Phone</h4>
+                                <p><a href="tel:+9779825900900">+977 9825900900</a> RIDE-NOW</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email</h4>
+                                <p><a href="mailto:rideXpress69@gmail.com">rideXpress69@gmail.com</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>© <span class="current-year">2026</span> RideXpress. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="popup-overlay" id="login-popup-overlay"></div>
+
+    <div class="popup" id="login-popup" role="dialog" aria-modal="true" aria-labelledby="login-popup-title">
+        <div class="popup-header">
+            <h3 id="login-popup-title">Login to RideXpress</h3>
+            <div class="popup-controls">
+                <div class="popup-control popup-minimize">-</div>
+                <div class="popup-control popup-maximize">+</div>
+                <div class="popup-control popup-close">×</div>
+            </div>
+        </div>
+        <form class="popup-form" id="login-popup-form" novalidate>
+            <div class="popup-content">
+                <div class="user-type-selector">
+                    <button type="button" class="user-type-btn" data-user-type="rider">Rider</button>
+                    <button type="button" class="user-type-btn active" data-user-type="user">User</button>
+                    <button type="button" class="user-type-btn" data-user-type="admin">Admin</button>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" class="form-control" placeholder="Enter your email" autocomplete="email">
+                    <div class="error-message" id="login-email-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" class="form-control" placeholder="Enter your password" autocomplete="current-password">
+                    <div class="error-message" id="login-password-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-check">
+                        <input type="checkbox" id="remember-me" class="form-check-input">
+                        <label for="remember-me" class="form-check-label">Remember me</label>
+                    </div>
+                </div>
+
+                <div class="divider">or</div>
+                <button type="button" class="google-signin-btn">
+                    <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google logo">
+                    Sign in with Google
+                </button>
+            </div>
+            <div class="popup-footer">
+                <button type="button" class="btn btn-outline popup-cancel" id="login-cancel"
+                    style="color: var(--primary); border-color: var(--primary);">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="login-submit">Login</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="popup" id="signup-popup" role="dialog" aria-modal="true" aria-labelledby="signup-popup-title">
+        <div class="popup-header">
+            <h3 id="signup-popup-title">Create an Account</h3>
+            <div class="popup-controls">
+                <div class="popup-control popup-minimize">-</div>
+                <div class="popup-control popup-maximize">+</div>
+                <div class="popup-control popup-close">×</div>
+            </div>
+        </div>
+        <form class="popup-form" id="signup-popup-form" novalidate>
+            <div class="popup-content">
+                <div class="user-type-selector">
+                    <button type="button" class="user-type-btn" data-user-type="rider">Rider</button>
+                    <button type="button" class="user-type-btn active" data-user-type="user">User</button>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" class="form-control" placeholder="Enter your full name" autocomplete="name">
+                    <div class="error-message" id="signup-name-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-email">Email Address</label>
+                    <input type="email" id="signup-email" class="form-control" placeholder="Enter your email" autocomplete="email">
+                    <div class="error-message" id="signup-email-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-phone">Phone Number</label>
+                    <input type="tel" id="signup-phone" class="form-control" placeholder="Enter your phone number" autocomplete="tel">
+                    <div class="error-message" id="signup-phone-error"></div>
+                </div>
+
+                <div class="form-group rider-only-field" style="display: none;">
+                    <label for="signup-vehicle">Vehicle Details</label>
+                    <input type="text" id="signup-vehicle" class="form-control" placeholder="E.g., Toyota Prius, License Plate">
+                    <div class="error-message" id="signup-vehicle-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" class="form-control" placeholder="Create a password" autocomplete="new-password">
+                    <div class="error-message" id="signup-password-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-confirm">Confirm Password</label>
+                    <input type="password" id="signup-confirm" class="form-control" placeholder="Confirm your password" autocomplete="new-password">
+                    <div class="error-message" id="signup-confirm-error"></div>
+                </div>
+
+                <div class="divider">or</div>
+                <button type="button" class="google-signin-btn">
+                    <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google logo">
+                    Sign up with Google
+                </button>
+            </div>
+            <div class="popup-footer">
+                <button type="button" class="btn btn-outline popup-cancel" id="signup-cancel"
+                    style="color: var(--primary); border-color: var(--primary);">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="signup-submit">Create Account</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="popup login-prompt-popup" id="login-prompt-popup" role="dialog" aria-modal="true">
+        <div class="popup-header">
+            <h3>Login Required</h3>
+            <div class="popup-controls">
+                <div class="popup-control popup-minimize">-</div>
+                <div class="popup-control popup-maximize">+</div>
+                <div class="popup-control popup-close">×</div>
+            </div>
+        </div>
+        <div class="popup-content">
+            <div class="login-prompt-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+            <h3>You need to login first</h3>
+            <p>To access this feature, you need to be logged in to your RideXpress account.</p>
+            <p>Would you like to login right now?</p>
+
+            <div class="login-prompt-buttons">
+                <button class="btn btn-outline popup-cancel" id="login-prompt-cancel"
+                    style="color: var(--primary); border-color: var(--primary);">Maybe Later</button>
+                <button class="btn btn-primary" id="login-prompt-confirm">Login Now</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="popup custom-alert-popup" id="custom-alert-popup" role="alertdialog" aria-modal="true">
+        <div class="popup-header">
+            <h3 id="alert-title">Alert</h3>
+            <div class="popup-controls">
+                <div class="popup-control popup-minimize">-</div>
+                <div class="popup-control popup-maximize">+</div>
+                <div class="popup-control popup-close">×</div>
+            </div>
+        </div>
+        <div class="popup-content">
+            <div class="alert-icon" id="alert-icon">
+                <i class="fas fa-info-circle alert-info"></i>
+            </div>
+            <p id="alert-message">This is an alert message.</p>
+
+            <div class="confirmation-buttons">
+                <button class="btn btn-outline" id="alert-cancel"
+                    style="color: var(--primary); border-color: var(--primary); display: none;">Cancel</button>
+                <button class="btn btn-primary" id="alert-ok">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="popup" id="confirmation-popup" role="dialog" aria-modal="true">
+        <div class="popup-header">
+            <h3>Confirm Your Ride</h3>
+            <div class="popup-controls">
+                <div class="popup-control popup-minimize">-</div>
+                <div class="popup-control popup-maximize">+</div>
+                <div class="popup-control popup-close">×</div>
+            </div>
+        </div>
+        <div class="popup-content">
+            <div class="driver-tracking">
+                <div class="driver-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="driver-info">
+                    <div class="driver-name">Biju Shrestha</div>
+                    <div class="driver-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        4.9 (126 ratings)
+                    </div>
+                    <div>Vehicle: Toyota Camry • License: XYZ-1234</div>
+                </div>
+            </div>
+
+            <div class="ride-details">
+                <h4>Ride Details</h4>
+                <div class="detail-item">
+                    <span>From:</span>
+                    <span id="confirm-from">-</span>
+                </div>
+                <div class="detail-item">
+                    <span>To:</span>
+                    <span id="confirm-to">-</span>
+                </div>
+                <div class="detail-item">
+                    <span>Ride Type:</span>
+                    <span id="confirm-ride-type">-</span>
+                </div>
+                <div class="detail-item">
+                    <span>Passengers:</span>
+                    <span id="confirm-passengers">-</span>
+                </div>
+                <div class="detail-item" id="confirm-schedule-row" style="display: none;">
+                    <span>Pickup Time:</span>
+                    <span id="confirm-schedule">-</span>
+                </div>
+                <div class="detail-item">
+                    <span>Estimated Arrival:</span>
+                    <span id="confirm-eta">-</span>
+                </div>
+                <div class="detail-item">
+                    <span>Vehicle:</span>
+                    <span id="confirm-vehicle">-</span>
+                </div>
+                <div class="detail-item">
+                    <span>Fare:</span>
+                    <span class="fare-amount" id="confirm-fare">-</span>
+                </div>
+            </div>
+
+            <div class="payment-method">
+                <h4>Payment Method</h4>
+                <div class="form-group">
+                    <select class="form-control" id="confirm-payment">
+                        <option>Cash</option>
+                        <option>eSewa</option>
+                        <option>Khalti by IME</option>
+                        <option>Connect IPS</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="popup-footer">
+            <button class="btn btn-outline popup-cancel" id="confirmation-cancel"
+                style="color: var(--primary); border-color: var(--primary);">Cancel</button>
+            <button class="btn btn-primary" id="confirmation-submit">Confirm &amp; Book Ride</button>
+        </div>
+    </div>
+
+    <div class="popup confirmation-popup" id="cancel-confirmation-popup" role="dialog" aria-modal="true">
+        <div class="popup-header">
+            <h3>Cancel Ride</h3>
+            <div class="popup-controls">
+                <div class="popup-control popup-minimize">-</div>
+                <div class="popup-control popup-maximize">+</div>
+                <div class="popup-control popup-close">×</div>
+            </div>
+        </div>
+        <div class="popup-content">
+            <div class="confirmation-icon">
+                <i class="fas fa-question-circle"></i>
+            </div>
+            <h3>Are you sure you want to cancel this ride?</h3>
+            <p>Your ride details will be lost and you'll need to start over if you cancel.</p>
+
+            <div class="confirmation-buttons">
+                <button class="btn btn-outline popup-cancel" id="cancel-ride-no"
+                    style="color: var(--primary); border-color: var(--primary);">No, Keep Booking</button>
+                <button class="btn btn-danger" id="cancel-ride-yes">Yes, Cancel Ride</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="popup success-popup" id="ride-confirmed-popup" role="dialog" aria-modal="true">
+        <div class="popup-header">
+            <h3>Ride Confirmed</h3>
+            <div class="popup-controls">
+                <div class="popup-control popup-minimize">-</div>
+                <div class="popup-control popup-maximize">+</div>
+                <div class="popup-control popup-close">×</div>
+            </div>
+        </div>
+        <div class="popup-content">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>Your ride has been confirmed!</h3>
+            <p>Your driver will arrive shortly. Please wait for your rider.</p>
+            <p>You can track your ride in the Ride History section.</p>
+
+            <div class="confirmation-buttons">
+                <button class="btn btn-primary" id="ride-confirmed-ok">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/auth.js"></script>
+    <script src="../../js/main.js"></script>
+    <script src="../../js/user.js"></script>
+</body>
+
+</html>

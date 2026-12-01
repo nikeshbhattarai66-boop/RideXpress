@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - RideXpress</title>
+    <link rel="icon" type="image/svg+xml" href="../../assets/logo/favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+</head>
+
+<body data-root="../../" data-page="admin" data-require-role="admin">
+    <header>
+        <div class="window-controls">
+            <div class="window-control minimize-btn" title="Minimize">-</div>
+            <div class="window-control maximize-btn" title="Maximize">+</div>
+            <div class="window-control close-btn" title="Close">×</div>
+        </div>
+
+        <a href="../../index.html" class="logo" id="logo">
+            <i class="fas fa-motorcycle"></i>
+            <span>RideXpress</span>
+        </a>
+
+        <nav class="nav-links" id="nav-links">
+            <a href="../../index.html" class="nav-link" data-nav="home"><i class="fas fa-home"></i> Home</a>
+            <a href="../../pages/user/book-ride.html" class="nav-link book-ride-link" data-nav="booking"><i class="fas fa-road"></i> Book Ride</a>
+            <a href="../../pages/user/ride-history.html" class="nav-link" data-nav="history"><i class="fas fa-history"></i> Ride History</a>
+            <a href="../../pages/user/contact.html" class="nav-link" data-nav="contact"><i class="fas fa-headset"></i> Contact Us</a>
+            <a href="../../pages/admin/dashboard.html" class="nav-link admin-link" data-nav="admin" style="display: none;"><i
+                    class="fas fa-chart-line"></i> Admin Panel</a>
+            <a href="../../pages/rider/dashboard.html" class="nav-link rider-link" data-nav="rider" style="display: none;"><i
+                    class="fas fa-biking"></i> Rider Dashboard</a>
+        </nav>
+
+        <div class="user-controls">
+            <span class="user-greeting" id="user-greeting"></span>
+            <button class="btn btn-outline signup-btn"><i class="fas fa-user-plus"></i> Sign Up</button>
+            <button class="btn btn-primary login-btn"><i class="fas fa-sign-in-alt"></i> Login</button>
+            <button class="logout-btn" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+
+        <button type="button" class="menu-toggle" id="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+            <i class="fas fa-bars"></i>
+        </button>
+    </header>
+
+    <div class="main-content">
+        <div id="admin-section" class="page-section active">
+            <div class="container">
+                <div class="content-area">
+                    <nav class="admin-tabs page-nav" aria-label="Admin pages">
+                        <a href="dashboard.html" class="admin-tab active"><i class="fas fa-chart-line"></i> Dashboard</a>
+                        <a href="users.html" class="admin-tab"><i class="fas fa-users"></i> Users</a>
+                        <a href="riders.html" class="admin-tab"><i class="fas fa-biking"></i> Riders</a>
+                        <a href="rides.html" class="admin-tab"><i class="fas fa-route"></i> Rides</a>
+                        <a href="settings.html" class="admin-tab"><i class="fas fa-cog"></i> Settings</a>
+                    </nav>
+
+                    <h2>Admin Dashboard</h2>
+                    <p>Manage drivers, vehicles, rides, and feedback</p>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-car"></i>
+                            <div class="stat-value">1,248</div>
+                            <div class="stat-label">Active Rides</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <div class="stat-value">542</div>
+                            <div class="stat-label">Active Drivers</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div class="stat-value">12</div>
+                            <div class="stat-label">Cities Served</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-star"></i>
+                            <div class="stat-value">4.7</div>
+                            <div class="stat-label">Avg. Rating</div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Section -->
+                    <div class="charts-container">
+                        <div class="chart-card">
+                            <h3>Daily Rides</h3>
+                            <div class="chart-container">
+                                <canvas id="dailyRidesChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <h3>Revenue by Vehicle Type</h3>
+                            <div class="chart-container">
+                                <canvas id="revenueChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <h3>User Growth</h3>
+                            <div class="chart-container">
+                                <canvas id="userGrowthChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <h3>Ride Ratings</h3>
+                            <div class="chart-container">
+                                <canvas id="ratingsChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-tabs data-tabs">
+                        <div class="admin-tab active" data-tab="drivers" role="tab" tabindex="0">Drivers</div>
+                        <div class="admin-tab" data-tab="vehicles" role="tab" tabindex="0">Vehicles</div>
+                        <div class="admin-tab" data-tab="rides" role="tab" tabindex="0">Rides</div>
+                        <div class="admin-tab" data-tab="feedback" role="tab" tabindex="0">Feedback</div>
+                    </div>
+
+                    <div class="admin-tab-content active" id="drivers-tab">
+                        <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Driver ID</th>
+                                    <th>Name</th>
+                                    <th>Vehicle</th>
+                                    <th>Status</th>
+                                    <th>Rating</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>DRV001</td>
+                                    <td>Suraj Khadka</td>
+                                    <td>Toyota Camry</td>
+                                    <td><span style="color: var(--success);">Active</span></td>
+                                    <td>4.6 ★</td>
+                                    <td><button class="btn btn-outline view-driver-btn"
+                                            style="color: var(--primary); border-color: var(--primary);">View</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>DRV002</td>
+                                    <td>Rupesh Yadav</td>
+                                    <td>Honda</td>
+                                    <td><span style="color: var(--warning);">On Break</span></td>
+                                    <td>4.7 ★</td>
+                                    <td><button class="btn btn-outline view-driver-btn"
+                                            style="color: var(--primary); border-color: var(--primary);">View</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>DRV003</td>
+                                    <td>Bryan Nepali</td>
+                                    <td>Ford Escape</td>
+                                    <td><span style="color: var(--success);">Active</span></td>
+                                    <td>4.7 ★</td>
+                                    <td><button class="btn btn-outline view-driver-btn"
+                                            style="color: var(--primary); border-color: var(--primary);">View</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        </div>
+                    </div>
+
+                    <div class="admin-tab-content" id="vehicles-tab">
+                        <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Vehicle ID</th>
+                                    <th>Type</th>
+                                    <th>License Plate</th>
+                                    <th>Driver</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>VHC001</td>
+                                    <td>Standard</td>
+                                    <td>ABC-123</td>
+                                    <td>Suraj Khadka</td>
+                                    <td><span style="color: var(--success);">In Service</span></td>
+                                    <td><button class="btn btn-outline view-vehicle-btn"
+                                            style="color: var(--primary); border-color: var(--primary);">View</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>VHC002</td>
+                                    <td>Premium</td>
+                                    <td>XYZ-789</td>
+                                    <td>Rupesh Yadav</td>
+                                    <td><span style="color: var(--warning);">Maintenance</span></td>
+                                    <td><button class="btn btn-outline view-vehicle-btn"
+                                            style="color: var(--primary); border-color: var(--primary);">View</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        </div>
+                    </div>
+
+                    <div class="admin-tab-content" id="rides-tab">
+                        <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Ride ID</th>
+                                    <th>Passenger</th>
+                                    <th>Route</th>
+                                    <th>Vehicle</th>
+                                    <th>Fare</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-recent-rides"></tbody>
+                        </table>
+                        </div>
+                        <p style="margin-top: 15px;"><a href="rides.html" class="text-link">View all rides <i class="fas fa-arrow-right"></i></a></p>
+                    </div>
+
+                    <div class="admin-tab-content" id="feedback-tab">
+                        <h3 class="sub-heading">Ride Feedback</h3>
+                        <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>User</th>
+                                    <th>Ride</th>
+                                    <th>Rating</th>
+                                    <th>Comment</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-feedback-body"></tbody>
+                        </table>
+                        </div>
+
+                        <h3 class="sub-heading">Contact Messages</h3>
+                        <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Subject</th>
+                                    <th>Message</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-messages-body"></tbody>
+                        </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-section">
+                    <h3>About RideXpress</h3>
+                    <p>RideXpress is a premium transportation service providing reliable, safe, and affordable rides
+                        across multiple cities. Our mission is to revolutionize urban mobility.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://twitter.com/" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="../../index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="../../pages/user/book-ride.html"><i class="fas fa-chevron-right"></i> Book a Ride</a></li>
+                        <li><a href="../../pages/user/ride-history.html"><i class="fas fa-chevron-right"></i> Ride History</a></li>
+                        <li><a href="../../pages/user/contact.html"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                        <li><a href="../../pages/privacy.html"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Headquarters</h4>
+                                <p>123 Transportation Plaza, Lazimpath, 10001</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <h4>Phone</h4>
+                                <p><a href="tel:+9779825900900">+977 9825900900</a> RIDE-NOW</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email</h4>
+                                <p><a href="mailto:rideXpress69@gmail.com">rideXpress69@gmail.com</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>© <span class="current-year">2026</span> RideXpress. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="popup-overlay" id="login-popup-overlay"></div>
+
+    <div class="popup" id="login-popup" role="dialog" aria-modal="true" aria-labelledby="login-popup-title">
+        <div class="popup-header">
+            <h3 id="login-popup-title">Login to RideXpress</h3>
+            <div class="popup-controls">
+                <div class="popup-control popup-minimize">-</div>
+                <div class="popup-control popup-maximize">+</div>
+                <div class="popup-control popup-close">×</div>
+            </div>
+        </div>
+        <form class="popup-form" id="login-popup-form" novalidate>
+            <div class="popup-content">
+                <div class="user-type-selector">
+                    <button type="button" class="user-type-btn" data-user-type="rider">Rider</button>
+                    <button type="button" class="user-type-btn active" data-user-type="user">User</button>
+                    <button type="button" class="user-type-btn" data-user-type="admin">Admin</button>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" class="form-control" placeholder="Enter your email" autocomplete="email">
+                    <div class="error-message" id="login-email-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" class="form-control" placeholder="Enter your password" autocomplete="current-password">
+                    <div class="error-message" id="login-password-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-check">
+                        <input type="checkbox" id="remember-me" class="form-check-input">
+                        <label for="remember-me" class="form-check-label">Remember me</label>
+                    </div>
+                </div>
+
+                <div class="divider">or</div>
+                <button type="button" class="google-signin-btn">
+                    <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google logo">
+                    Sign in with Google
+                </button>
+            </div>
+            <div class="popup-footer">
+                <button type="button" class="btn btn-outline popup-cancel" id="login-cancel"
+                    style="color: var(--primary); border-color: var(--primary);">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="login-submit">Login</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="popup" id="signup-popup" role="dialog" aria-modal="true" aria-labelledby="signup-popup-title">
+        <div class="popup-header">
+            <h3 id="signup-popup-title">Create an Account</h3>
+            <div class="popup-controls">
+                <div class="popup-control popup-minimize">-</div>
+                <div class="popup-control popup-maximize">+</div>
+                <div class="popup-control popup-close">×</div>
+            </div>
+        </div>
+        <form class="popup-form" id="signup-popup-form" novalidate>
+            <div class="popup-content">
+                <div class="user-type-selector">
+                    <button type="button" class="user-type-btn" data-user-type="rider">Rider</button>
+                    <button type="button" class="user-type-btn active" data-user-type="user">User</button>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" class="form-control" placeholder="Enter your full name" autocomplete="name">
+                    <div class="error-message" id="signup-name-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-email">Email Address</label>
+                    <input type="email" id="signup-email" class="form-control" placeholder="Enter your email" autocomplete="email">
+                    <div class="error-message" id="signup-email-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-phone">Phone Number</label>
+                    <input type="tel" id="signup-phone" class="form-control" placeholder="Enter your phone number" autocomplete="tel">
+                    <div class="error-message" id="signup-phone-error"></div>
+                </div>
+
+                <div class="form-group rider-only-field" style="display: none;">
+                    <label for="signup-vehicle">Vehicle Details</label>
+                    <input type="text" id="signup-vehicle" class="form-control" placeholder="E.g., Toyota Prius, License Plate">
+                    <div class="error-message" id="signup-vehicle-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" class="form-control" placeholder="Create a password" autocomplete="new-password">
+                    <div class="error-message" id="signup-password-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-confirm">Confirm Password</label>
+                    <input type="password" id="signup-confirm" class="form-control" placeholder="Confirm your password" autocomplete="new-password">
+                    <div class="error-message" id="signup-confirm-error"></div>
+                </div>
+
+                <div class="divider">or</div>
+                <button type="button" class="google-signin-btn">
+                    <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google logo">
+                    Sign up with Google
+                </button>
+            </div>
+            <div class="popup-footer">
+                <button type="button" class="btn btn-outline popup-cancel" id="signup-cancel"
+                    style="color: var(--primary); border-color: var(--primary);">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="signup-submit">Create Account</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="popup login-prompt-popup" id="login-prompt-popup" role="dialog" aria-modal="true">
+        <div class="popup-header">
+            <h3>Login Required</h3>
+            <div class="popup-controls">
+                <div class="popup-control popup-minimize">-</div>
+                <div class="popup-control popup-maximize">+</div>
+                <div class="popup-control popup-close">×</div>
+            </div>
+        </div>
+        <div class="popup-content">
+            <div class="login-prompt-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+            <h3>You need to login first</h3>
+            <p>To access this feature, you need to be logged in to your RideXpress account.</p>
+            <p>Would you like to login right now?</p>
+
+            <div class="login-prompt-buttons">
+                <button class="btn btn-outline popup-cancel" id="login-prompt-cancel"
+                    style="color: var(--primary); border-color: var(--primary);">Maybe Later</button>
+                <button class="btn btn-primary" id="login-prompt-confirm">Login Now</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="popup custom-alert-popup" id="custom-alert-popup" role="alertdialog" aria-modal="true">
+        <div class="popup-header">
+            <h3 id="alert-title">Alert</h3>
+            <div class="popup-controls">
+                <div class="popup-control popup-minimize">-</div>
+                <div class="popup-control popup-maximize">+</div>
+                <div class="popup-control popup-close">×</div>
+            </div>
+        </div>
+        <div class="popup-content">
+            <div class="alert-icon" id="alert-icon">
+                <i class="fas fa-info-circle alert-info"></i>
+            </div>
+            <p id="alert-message">This is an alert message.</p>
+
+            <div class="confirmation-buttons">
+                <button class="btn btn-outline" id="alert-cancel"
+                    style="color: var(--primary); border-color: var(--primary); display: none;">Cancel</button>
+                <button class="btn btn-primary" id="alert-ok">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/auth.js"></script>
+    <script src="../../js/main.js"></script>
+    <script src="../../js/admin.js"></script>
+</body>
+
+</html>
