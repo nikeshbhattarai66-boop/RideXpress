@@ -2201,3 +2201,24 @@
         .content-area {
             min-width: 0;
         }
+
+        /* Tablets / small laptops: the header did not fit on one line, so the Login / Logout
+           button was pushed off-screen. Put the nav links on their own row instead. */
+        @media (min-width: 769px) and (max-width: 1100px) {
+            header {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 5px;
+                padding-bottom: 8px;
+            }
+
+            .nav-links a {
+                padding: 6px 12px;
+            }
+        }
