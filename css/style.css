@@ -1328,9 +1328,12 @@
             color: var(--secondary);
         }
 
-        .offer-description {
-            margin-bottom: 20px;
-            color: #555;
+        /* ".offer-card" prefix so this wins over ".special-offers p" (which made the text white on the white card) */
+        .offer-card .offer-description {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin: 0 auto 20px;
+            color: #444;
         }
 
         .offer-discount {
